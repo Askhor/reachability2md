@@ -59,4 +59,12 @@ maximum of $G$ and $\bot$ is the maximum of $G^\top$.
 
 Secondly we must prove unambiguity. For this we must assume that
 $(\bot, \top) \not\in E$, as otherwise we would be defining
-$f(\bot, \top) = 0 = 1$.
+$f(\bot, \top) = 0 = 1$. Except for this minor addition to our
+assumptions there can be no ambiguities as all other implementations
+define the value of $f$ to be $1$ for all their descendants.
+
+Now we can move on to show that the value of $f(a,b) = 1$ iff
+there is a directed path from $a$ to $b$. If the value of $f(a,b) = 1$,
+then there exists $(a', b') \in E$ such that $b'<b$ and $a<a'$ and hence
+$a<b$. If instead $a<b$, then there must be $(a',b') \in E$ with
+$b' < b$ and $a<a'$ and therefore $(a',b',1) \in I$ and $f(a,b) = 1$.
