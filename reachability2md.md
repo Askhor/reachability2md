@@ -7,7 +7,7 @@ author: J. Günthner
 
 Reachability on a DAG $G$ shall not be further introduced past that
 it is the question given two nodes $a,b \in G$, is there a directed
-path from $a$ to $b$.
+path from $a$ to $b$ or in short formalism $a ≤_G b$.
 
 Multiple Dispatch (MD) however might need more introduction as the
 formalisms for it are few and far between.
@@ -23,9 +23,8 @@ In general the function $f$ is specified in a different manner,
 one which makes the analysis of schemes which implement it possible:
 We define a method or implementation of $f$ to be an
 element of $I :=\mathbf{T} × S$. The value of $f(x) = s$ iff
-there exists $t$ such that $(t,s) \in I$ and there is no
-$(t',s') \in I$ with $t' < t$ or there is a directed path from
-$t'$ to $t$.
+there exists $t$ such that $(t,s) \in I$ and $x ≤_\mathbf{T} t$ and
+there is no $(t',s') \in I$ with $x <_\mathbf{T} t' <_\mathbf{T} t$.
 
 Note that this definition requires there to always be at least
 one viable implementation, as $f$ is a total function. Also
@@ -35,7 +34,7 @@ cannot have multiple values.
 This definition with the $T_i$ only allows for covariant
 inheritance. We can however also support contravariant
 inheritance by taking the transpose graph of the corresponding
-$T_i$.
+$T_i$: $T_i^\top$.
 
 # Proof
 
@@ -49,8 +48,7 @@ $$
     I := \{ (\top, \bot, 0) \} ∪ \{ (a,b,1) \mid (a,b) \in E \}
 $$
 
-The corresponding function $f$ is now $1$ iff there is a directed
-path from a node $a$ to another node $b$.
+The corresponding function $f$ is now $1$ iff $a ≤_G b$.
 
 First let us show that MD is indeed applicable to these 
 implementations $I$. First, it there is always at least one
@@ -64,7 +62,7 @@ assumptions there can be no ambiguities as all other implementations
 define the value of $f$ to be $1$ for all their descendants.
 
 Now we can move on to show that the value of $f(a,b) = 1$ iff
-there is a directed path from $a$ to $b$. If the value of $f(a,b) = 1$,
-then there exists $(a', b') \in E$ such that $b'<b$ and $a<a'$ and hence
-$a<b$. If instead $a<b$, then there must be $(a',b') \in E$ with
-$b' < b$ and $a<a'$ and therefore $(a',b',1) \in I$ and $f(a,b) = 1$.
+$a ≤_G b$. Iff the value of $f(a,b) = 1$, then there exists
+$(a', b') \in E$ such that $a ≤_G a'$ and $b ≤_{G^\top} b'$.
+This is the case iff $a ≤_G a'$ (unchanged) and $b' ≤_G b$.
+This is iff and only iff $a ≤_G b$.
